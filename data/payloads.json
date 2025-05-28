@@ -1,0 +1,149 @@
+{
+    "patient": {
+        "valid_signup": {
+            "endpoint": "signup",
+            "type": "object",
+            "properties": {
+                "dob": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "Date of birth in YYYY-MM-DD format"
+                },
+                "email_id": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+                    "description": "Valid email address"
+                },
+                "password": {
+                    "type": "string",
+                    "description": "Password for the account"
+                },
+                "phone": {
+                    "type": "string",
+                    "pattern": "^[0-9]{10}$",
+                    "description": "10-digit phone number"
+                },
+                "username": {
+                    "type": "string",
+                    "description": "Username for the patient"
+                }
+            },
+            "required": ["dob", "email_id", "password", "phone", "username"]
+        },
+        "valid_login": {
+            "endpoint": "login",
+            "type": "object",
+            "properties": {
+                "username": {
+                    "type": "string",
+                    "description": "Username for login"
+                },
+                "password": {
+                    "type": "string",
+                    "description": "Password for login"
+                }
+            },
+            "required": ["username", "password"]
+        }
+    },
+    "generate_tree": {
+        "request": {
+            "endpoint": "generate_tree",
+            "type": "object",
+            "properties": {},
+            "description": "Empty payload for tree generation"
+        }
+    },
+    "conversation": {
+        "form_action": {
+            "endpoint": "conversation",
+            "type": "object",
+            "properties": {
+                "user_id": {
+                    "type": "string",
+                    "pattern": "^p_[a-zA-Z0-9]+$",
+                    "description": "Patient user ID starting with 'p_'"
+                },
+                "form_data": {
+                    "type": "object"
+                },
+                "form_action": {
+                    "type": "string",
+                    "enum": ["continue", "cancel", "update", "skip", "edit"],
+                    "description": "Action to perform on the form"
+                },
+                "node_relationship": {
+                    "type": "string",
+                    "enum": ["P", "PP", "PT", "PS", "PMG", "PPG", "PHS", "PPT"],
+                    "description": "Type of relationship node"
+                },
+                "choice": {
+                    "type": "string",
+                    "enum": ["Yes", "No", "NA"],
+                    "description": "Choice value for the form"
+                }
+            },
+            "required": ["user_id", "form_data", "form_action", "node_relationship", "choice"]
+        }
+    },
+    "response_schemas": {
+        "patient_signup_success": {
+            "type": "object",
+            "properties": {
+                "success": {"type": "boolean"},
+                "message": {"type": "string"},
+                "user_id": {"type": "string"},
+                "username": {"type": "string"}
+            },
+            "required": ["success", "message", "user_id", "username"]
+        },
+        "patient_login_success": {
+            "type": "object",
+            "properties": {
+                "success": {"type": "boolean"},
+                "accessToken": {"type": "string"},
+                "hasExistingChat": {"type": "boolean"},
+                "userName": {"type": "string"},
+                "message": {"type": "string"},
+                "user_id": {"type": "string"}
+            },
+            "required": ["success", "accessToken", "hasExistingChat", "userName", "message", "user_id"]
+        },
+        "generate_tree_success": {
+            "type": "object",
+            "properties": {
+                "success": {"type": "boolean"},
+                "json_data": {
+                    "type": "object",
+                    "description": "Tree structure data"
+                }
+            },
+            "required": ["success", "json_data"]
+        },
+        "conversation_success": {
+            "type": "object",
+            "properties": {
+                "success": {"type": "boolean"},
+                "message": {"type": "string"}
+            },
+            "required": ["success", "message"]
+        },
+        "error_response": {
+            "type": "object",
+            "properties": {
+                "success": {"type": "boolean"},
+                "message": {"type": "string"}
+            },
+            "required": ["success", "message"]
+        },
+        "unauthorized_response": {
+            "type": "object",
+            "properties": {
+                "error": {"type": "string"}
+            },
+            "required": ["error"]
+        }
+    }
+} 
