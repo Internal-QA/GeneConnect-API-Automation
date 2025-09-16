@@ -22,33 +22,54 @@ wheels/
 
 # Virtual Environment
 venv/
-ENV/
 env/
+ENV/
 
-# IDE
-.idea/
-.vscode/
-*.swp
-*.swo
+# Environment Variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Allure Reports
+allure-results/
+allure-report/
 
 # Logs
 logs/
 *.log
 
-# Test reports
-allure-results/
-allure-report/
+# Reports
 report.html
+*.html
 
-# Environment variables
-.env
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# Mac OS
+# OS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
-# Coverage reports
-htmlcov/
-.coverage
-.coverage.*
-coverage.xml
-*.cover 
+# Assets (if generated)
+assets/
