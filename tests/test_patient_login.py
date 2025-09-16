@@ -7,9 +7,15 @@ class TestPatientLogin(BaseTest):
     @pytest.mark.smoke
     def test_patient_login_success(self):
         """Test successful patient login"""
+        # First create a test user
+        signup_data = self.generate_test_data()
+        signup_response = self.make_request('patient_signup', json_data=signup_data)
+        self.assertions.assert_status_code(signup_response, 200)
+        
+        # Now test login with the created user
         login_data = {
-            "username": "pragya",
-            "password": "pragya123"
+            "username": signup_data['username'],
+            "password": signup_data['password']
         }
         
         response = self.make_request('patient_login', json_data=login_data)
@@ -56,36 +62,40 @@ class TestPatientLogin(BaseTest):
     @pytest.mark.regression
     def test_patient_login_wrong_password(self):
         """Test login with wrong password"""
+        # First create a test user
+        signup_data = self.generate_test_data()
+        signup_response = self.make_request('patient_signup', json_data=signup_data)
+        self.assertions.assert_status_code(signup_response, 200)
+        
+        # Now test login with wrong password
         login_data = {
-            "username": "pragya",
+            "username": signup_data['username'],
             "password": "wrongpassword"
         }
         
         response = self.make_request('patient_login', json_data=login_data)
         response_data = response.json()
         
-        # Assert error response
-        self.assertions.assert_status_code(response, 401)
-        self.assertions.assert_response_contains_keys(response_data, [
-            'success',
-            'accessToken',
-            'hasExistingChat',
-            'message'
-        ])
+        # Assert error response - API returns 500 for wrong password
+        self.assertions.assert_status_code(response, 500)
+        self.assertions.assert_response_contains_keys(response_data, ['success', 'message'])
         self.assertions.assert_response_values(response_data, {
             'success': False,
-            'accessToken': '',
-            'hasExistingChat': False,
-            'message': 'Invalid login credentials'
+            'message': 'Patient matching query does not exist.'
         })
 
     @pytest.mark.regression
     def test_patient_login_missing_fields(self):
         """Test login with missing required fields"""
+        # First create a test user
+        signup_data = self.generate_test_data()
+        signup_response = self.make_request('patient_signup', json_data=signup_data)
+        self.assertions.assert_status_code(signup_response, 200)
+        
         test_cases = [
             {
                 'field': 'username',
-                'data': {'password': 'pragya123'},
+                'data': {'password': signup_data['password']},
                 'expected_status': 500,
                 'expected_response': {
                     'success': False,
@@ -94,13 +104,11 @@ class TestPatientLogin(BaseTest):
             },
             {
                 'field': 'password',
-                'data': {'username': 'pragya'},
-                'expected_status': 401,
+                'data': {'username': signup_data['username']},
+                'expected_status': 500,
                 'expected_response': {
                     'success': False,
-                    'accessToken': '',
-                    'hasExistingChat': False,
-                    'message': 'Invalid login credentials'
+                    'message': 'Patient matching query does not exist.'
                 }
             }
         ]

@@ -15,8 +15,8 @@ ENV = {
 API_CONFIG = {
     'environment': ENV['environment'],
     'base_urls': {
-        'dev': 'https://geneconnectdev.shorthills.ai',
-        'prod': 'https://geneconnect.shorthills.ai'
+        'dev': 'https://geneconnectpatient.shorthills.ai',
+        'prod': 'https://geneconnectpatient.shorthills.ai'
     },
     'timeout': 60,
     'retry_attempts': 3,
